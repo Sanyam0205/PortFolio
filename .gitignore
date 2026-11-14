@@ -5,8 +5,7 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 .env*
-.impeccable
-handover.md
-product.md
-understanding.md
+.impeccable/*
+!.impeccable/surfaces/
+!.impeccable/critique/
 graphify-out/  

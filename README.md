@@ -41,6 +41,8 @@ npm run dev        # http://localhost:3000
 npm run build      # production build
 npm run start      # serve the production build
 npm run typecheck  # TypeScript check
+npm run lint       # ESLint
+npm test           # unit tests (Vitest)
 ```
 
 ## Project layout
@@ -80,4 +82,4 @@ Netlify provides the site's address to the build, which the share preview uses. 
 
 ## Status
 
-The site is live. breakAPI and GiggleGig have screenshots, a walkthrough video and links; the Academic Publication Profiler's are still to come. There are no automated tests yet.
+The site is live. breakAPI and GiggleGig have screenshots, a walkthrough video and links; the Academic Publication Profiler's are still to come. There are unit tests for the assistant only (`npm test`); nothing tests the figure or the page. Current state: [docs/STATUS.md](docs/STATUS.md).

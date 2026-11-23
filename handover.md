@@ -1,15 +1,15 @@
 # Handover: Sanyam Singh portfolio
 
-**Snapshot from 2026-10-30; current state lives in [docs/STATUS.md](docs/STATUS.md) and history in [docs/HISTORY.md](docs/HISTORY.md).** Written from the project files and the build session, and updated the same day after the first deployment. Statements marked **Unknown** or **Needs confirmation** could not be verified from the files or from checks run in the session.
+**Snapshot from 2026-10-30; current state lives in `docs/STATUS.md` and history in `docs/HISTORY.md` (`CLAUDE.md` and `docs/` are local-only and gitignored, so they are not on GitHub).** Written from the project files and the build session, and updated the same day after the first deployment. Statements marked **Unknown** or **Needs confirmation** could not be verified from the files or from checks run in the session.
 
 ## 1. Project identity and purpose
 
-A personal developer portfolio for **Sanyam Singh** (Software Development Engineer I, India) aimed at **recruiters and hiring managers** who have a minute or two, and secondarily at engineers on a hiring panel (see [CLAUDE.md](CLAUDE.md)).
+A personal developer portfolio for **Sanyam Singh** (Software Development Engineer I, India) aimed at **recruiters and hiring managers** who have a minute or two, and secondarily at engineers on a hiring panel (see `CLAUDE.md`).
 
 The page is a **split screen**:
 
 - **Left (about 42%):** a soft white 3D-style figure with a round head, two black eyes and a maroon-and-black striped scarf. It stands on a white zigzag staircase and walks down it as the visitor scrolls. It talks in a speech bubble, offers reply chips, and accepts typed questions.
-- **Right (about 58%):** the information: About, Work (three projects), Experience (jobs, education, certifications, clickable skills), Contact.
+- **Right (about 58%):** the information: About, Work (two projects), Experience (jobs, education, certifications, clickable skills), Contact.
 
 Main flows:
 
@@ -42,7 +42,7 @@ components/Portfolio.tsx  (page, conversation, project catch, skills, copy-email
 
 | Path | Responsibility |
 |---|---|
-| [content/portfolio.ts](content/portfolio.ts) | All site facts: name, intro, facts strip, experience, education, certifications, skill groups, three projects, email, contact rows, `resumeUrl`. |
+| [content/portfolio.ts](content/portfolio.ts) | All site facts: name, intro, facts strip, experience, education, certifications, skill groups, two projects, email, contact rows, `resumeUrl`. |
 | [components/Portfolio.tsx](components/Portfolio.tsx) | The whole page UI: header, guide panel (bubble, option chips, ask box), About/Work/Experience/Contact, project view, tile "flyer" animation, skill highlighting, copy-email door, mobile compact guide and bottom tabs. Creates the `Avatar` once and wires its events to React state. |
 | [components/Stage.tsx](components/Stage.tsx) | Loaded client-only (`dynamic`, `ssr:false`). Hosts the R3F `<Canvas>` and a full-screen quad shader material, feeds `Avatar` output into shader uniforms each frame, and moves DOM that rides on the figure (hand-lettered signs, the Contact door, the invisible grab/poke hit area, `?`/spark/`z` marks). Includes the static SVG figure fallback when WebGL is missing. Lowers DPR automatically if frames are slow. |
 | [figure/avatar.ts](figure/avatar.ts) | The figure's behaviour, no React. Maps scroll position to progress along the stairs, walking and arm/leg poses, head and eye tracking of the pointer, following the pointer along the stairs, drag/throw/bounce physics, sit and sleep when idle, panting after fast scrolling, hover pointing, the tile catch pose, muffler tail springs, and a layered speech "quip" system. |
@@ -51,7 +51,8 @@ components/Portfolio.tsx  (page, conversation, project catch, skills, copy-email
 | [app/layout.tsx](app/layout.tsx) | Fonts (Hanken Grotesk, Shantell Sans via `next/font/google`), metadata, Open Graph config. |
 | [app/globals.css](app/globals.css) | All styles, design tokens, SVG filters usage, phone layout (`@media (max-width: 980px)`), reduced-motion rules. |
 | [app/opengraph-image.tsx](app/opengraph-image.tsx) | Generated 1200×630 share image with a flat SVG version of the figure. |
-| [docs/preview.png](docs/preview.png) | Screenshot used by the README. |
+| [.github/preview.png](.github/preview.png) | Screenshot used by the README. |
+| [.github/workflows/ci.yml](.github/workflows/ci.yml), `.nvmrc` | CI workflow and the Node version it uses (22, inferred). |
 | [app/icon.svg](app/icon.svg) | Favicon. |
 | [.impeccable/surfaces/app-page-tsx.md](.impeccable/surfaces/app-page-tsx.md) | Design "direction contract" (thesis, own-world, story, first viewport). |
 | [.impeccable/critique/](.impeccable/critique/2026-10-30T12-33-56Z__app-page-tsx.md) | Saved design critique (18/32, assessed before that round's fixes). |
@@ -76,7 +77,7 @@ npm run lint         # eslint .
 npm test             # vitest run
 ```
 
-- **Lint and tests:** ESLint (`eslint.config.mjs`, flat config from `eslint-config-next`) and Vitest (`vitest.config.mts`, tests in `lib/*.test.ts`). Added after this handover was written; see [docs/STATUS.md](docs/STATUS.md).
+- **Lint and tests:** ESLint (`eslint.config.mjs`, flat config from `eslint-config-next`) and Vitest (`vitest.config.mts`, tests in `lib/*.test.ts`). Added after this handover was written; see `docs/STATUS.md`. CI: `.github/workflows/ci.yml` (GitHub Actions; Node version from `.nvmrc`, 22) runs typecheck, lint with `--max-warnings 0`, test and build on pushes to `staged` and `main` and on pull requests; there is no deploy step.
 - **Environment variables:** only one, optional.
   - `NEXT_PUBLIC_SITE_URL`: the public site address, used by [app/layout.tsx](app/layout.tsx) as `metadataBase` for the share preview. If unset it falls back to `URL`, which Netlify sets during builds, then to `http://localhost:3000`. No secrets are used anywhere.
 - **Hosting:** Netlify, connected to GitHub, with the publish directory set to `.next` in the Netlify UI (build fails without it; there is no `netlify.toml`). The build ran on Netlify's default Node version.
@@ -108,13 +109,13 @@ npm test             # vitest run
 
 **Decisions made in this session (preserve unless the owner changes them):**
 
-- Three projects: **breakAPI**, **GiggleGig** (formerly called Job Search OS; must say it is built on the open-source career-ops engine), **Automated Academic Publication Profiler**. The Purchase Order Automation Tool was left out because it is already under the ReKart internship.
+- Two projects: **breakAPI** and **GiggleGig** (formerly called Job Search OS; must say it is built on the open-source career-ops engine). The Automated Academic Publication Profiler was removed on 2026-11-24 (owner choice). The Purchase Order Automation Tool was left out because it is already under the ReKart internship.
 - The headline says "software engineer"; the exact title (SDE I) is under "Currently" and Experience.
 - Phone number is deliberately not on the site. Availability, notice period and work authorization are not on the résumé, so the site does not state them; the figure points those questions to email.
 - Tone: warm, never silly (no "poke me" language, no "That tickles").
 - Résumé button, door and email are the conversion path.
 
-**Git:** branch `main`, remote `origin` at https://github.com/Sanyam0205/PortFolio.git, see [docs/HISTORY.md](docs/HISTORY.md) for commits (this paragraph was written when there was one). The owner pushes. Pushing `main` redeploys on Netlify.
+**Git:** branch `main`, remote `origin` at https://github.com/Sanyam0205/PortFolio.git, see `docs/HISTORY.md` for commits (this paragraph was written when there was one). The owner pushes. Pushing `main` redeploys on Netlify.
 
 ## 5. Important implementation details
 
@@ -186,12 +187,12 @@ npm test             # vitest run
 - LinkedIn and GitHub addresses?
 - Is a custom domain wanted?
 - Is "GiggleGig (Job Search OS) … for entry-level software roles" the wording the owner wants public?
-- Should the Purchase Order Automation Tool replace or join the three projects?
+- Should the Purchase Order Automation Tool replace or join the two projects?
 - Should availability, notice period or work authorization appear on the site?
 
 **How to resume:**
 
-1. Read [CLAUDE.md](CLAUDE.md), [docs/STATUS.md](docs/STATUS.md), then [content/portfolio.ts](content/portfolio.ts).
+1. Read `CLAUDE.md`, `docs/STATUS.md`, then [content/portfolio.ts](content/portfolio.ts).
 2. `npm install && npm run dev`, open http://localhost:3000, scroll top to bottom, click a project, click a skill, click the Contact door.
 3. Skim [components/Portfolio.tsx](components/Portfolio.tsx), then [figure/avatar.ts](figure/avatar.ts) (`step()` is the heart), then [figure/shader.ts](figure/shader.ts).
 4. For the design intent: [.impeccable/surfaces/app-page-tsx.md](.impeccable/surfaces/app-page-tsx.md) and the saved critique.

@@ -9,3 +9,6 @@ next-env.d.ts
 !.impeccable/surfaces/
 !.impeccable/critique/
 graphify-out/  
+# Local-only working notes (not published)
+CLAUDE.md
+docs/

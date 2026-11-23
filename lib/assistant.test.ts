@@ -26,4 +26,41 @@ describe("answer", () => {
     const q = portfolio.projects[0].questions[0];
     expect(answer(q.label, 0).say).toBe(q.answer);
   });
+
+  // Rows from the 2026-11-15 probe. `open` is the project index the question is asked in.
+  it.each([
+    ["do you know go", null, /go isn't in my portfolio/],
+    ["do you know rust", null, /rust isn't in my portfolio/],
+    ["do you know c", null, /Yes, c is in my toolkit/],
+    ["do you know c++", null, /Yes, c\+\+ is in my toolkit/],
+    ["do you know python", null, /Yes, python is in my toolkit/],
+    ["do you know node", null, /Yes, node is in my toolkit/],
+    ["do you know java", null, /Yes, java is in my toolkit/],
+    ["do you know go", 0, /go isn't in my portfolio/],
+    ["experience with python", null, /Yes, python is in my toolkit/],
+    ["what about mongodb", null, /Yes, mongodb is in my toolkit/],
+    ["what about go", null, /I don't have that in my portfolio yet/],
+    ["what was your first job", null, /Most recently/],
+    ["does it search linkedin", 1, /LinkedIn, Naukri/],
+    ["what sources does it use", 1, /LinkedIn, Naukri/],
+    ["where does it find jobs", 1, /LinkedIn, Naukri/],
+    ["source code", null, /GitHub: breakAPI \(github\.com\/Sanyam0205\/BreakAPI\), GiggleGig/],
+    ["where does GiggleGig find jobs", null, /^GiggleGig: LinkedIn, Naukri/],
+    ["source code of gigglegig", null, /^GiggleGig: The code is on GitHub/],
+    ["where is the source code", 1, /github\.com/],
+    ["hardware", 0, /I don't have that in my portfolio yet/],
+  ])("routes %j (open %s)", (q, open, say) => {
+    const r = answer(q, open);
+    expect(r.say).toMatch(say);
+    expect(r.action).not.toEqual(expect.objectContaining({ open: expect.anything() }));
+  });
+
+  it("has no third project to open", () => {
+    expect(answer("the third project", null).action).toBe("work");
+  });
+
+  it("opens a project by ordinal only with 'project' or 'one'", () => {
+    expect(answer("the second project", null).action).toEqual({ open: 1 });
+    expect(answer("open the first one", null).action).toEqual({ open: 0 });
+  });
 });

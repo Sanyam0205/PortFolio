@@ -4,7 +4,7 @@ This explains Sanyam's portfolio site so you can describe it clearly and honestl
 
 ## 1. Project at a glance
 
-**The problem.** A recruiter screening many candidates has about a minute per portfolio and scrolls through template-looking pages. The goal (stated in [CLAUDE.md](CLAUDE.md)) is for a recruiter to find projects, résumé and contact quickly, *and* remember the site.
+**The problem.** A recruiter screening many candidates has about a minute per portfolio and scrolls through template-looking pages. The goal (stated in `CLAUDE.md`) is for a recruiter to find projects, résumé and contact quickly, *and* remember the site.
 
 **The idea.** The portfolio has a small animated character, a soft white figure in a maroon scarf, who stands for Sanyam. He walks down a staircase as you scroll, presents each project, and answers questions. The positioning is that the guide is the developer's own build, "so the medium is the proof".
 
@@ -123,7 +123,7 @@ This explains Sanyam's portfolio site so you can describe it clearly and honestl
 - **Open Graph image:** the preview picture shown when a link is shared.
 
 **Suggested reading order**
-1. [CLAUDE.md](CLAUDE.md): what and why.
+1. `CLAUDE.md`: what and why.
 2. [content/portfolio.ts](content/portfolio.ts): the real content.
 3. [components/Portfolio.tsx](components/Portfolio.tsx): how the page behaves.
 4. [lib/assistant.ts](lib/assistant.ts): short and easy to explain.
@@ -167,7 +167,7 @@ This explains Sanyam's portfolio site so you can describe it clearly and honestl
 
 **Strengths, with evidence**
 - *Front-end depth:* a custom shader, state machine and physics-style behaviour, all in [figure/](figure/) (about 1,000 lines of TypeScript and GLSL).
-- *Product thinking:* a documented audience and rules ([CLAUDE.md](CLAUDE.md)); critical info is real text.
+- *Product thinking:* a documented audience and rules (`CLAUDE.md`); critical info is real text.
 - *Honest engineering:* answers constrained to facts; limits stated rather than hidden.
 - *Quality process:* the build included a design critique, browser tests and fixes for issues it found (saved in [.impeccable/critique/](.impeccable/critique/2026-10-30T12-33-56Z__app-page-tsx.md)).
 - *Content ties to the résumé:* Backend, automation, LLM and security skills in [content/portfolio.ts](content/portfolio.ts) come from the résumé and project READMEs.
@@ -176,6 +176,6 @@ This explains Sanyam's portfolio site so you can describe it clearly and honestl
 - No automated tests, and only a short git history.
 - Performance verified only on software rendering; real-device behaviour is unknown.
 - The assistant is keyword-based and can misroute unusual questions.
-- breakAPI and GiggleGig have screenshots and a walkthrough video; the Academic Publication Profiler has none yet. See docs/STATUS.md.
+- breakAPI and GiggleGig have screenshots and a walkthrough video. There are two projects. See docs/STATUS.md.
 - The portfolio shows more front-end and graphics skill than Sanyam's résumé (a Python backend and automation profile). Be ready to explain that this is a deliberate showcase project and how it connects to the backend work.
 - GiggleGig (formerly Job Search OS) builds on an open-source engine; say that clearly and describe your own part (sources, scheduling, desk, approvals) from its README.

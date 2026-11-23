@@ -439,7 +439,8 @@ export default function Portfolio() {
     setOpen(null);
     setViewVisible(false);
     if (!silent) say("Anything else catch your eye?");
-    if (!usingPointer.current) returnFocus.current?.focus({ preventScroll: true });
+    // Next frame: <main> is still inert until React re-renders, and an inert tile can't take focus.
+    if (!usingPointer.current) requestAnimationFrame(() => returnFocus.current?.focus({ preventScroll: true }));
   }, [avatar, say]);
 
   const pickProject = useCallback((i: number, tile?: HTMLElement | null) => {
@@ -468,7 +469,9 @@ export default function Portfolio() {
       setSpeech(project.summary);
       avatar.talk(project.summary);
     };
-    const from = flight.current.from;
+    // flight.current is one object for the component's life, so this local still sees the latest raf in cleanup.
+    const fl = flight.current;
+    const from = fl.from;
     const box = flyer.current;
     const target = media.current?.getBoundingClientRect();
     if (avatar.reduced || !from || !box || !target) {
@@ -506,10 +509,10 @@ export default function Portfolio() {
         finish();
         return;
       }
-      flight.current.raf = requestAnimationFrame(tick);
+      fl.raf = requestAnimationFrame(tick);
     };
-    flight.current.raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(flight.current.raf);
+    fl.raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(fl.raf);
   }, [open, avatar, say]);
 
   // The view is hidden until the flight lands, so focus can only move once it shows.
@@ -731,7 +734,7 @@ export default function Portfolio() {
           <section id="work" ref={workEl} className="work">
             <div className="work-head">
               <h2>Work</h2>
-              <p>Three projects I’ve built. Click any one and I’ll catch it and show you around.</p>
+              <p>Projects I’ve built. Click any one and I’ll catch it and show you around.</p>
             </div>
             {skill && (
               <p className="skill-bar">

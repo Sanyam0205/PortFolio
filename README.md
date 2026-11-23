@@ -4,7 +4,7 @@ A developer portfolio hosted by a soft, drawn character. He walks you down a sta
 
 **Live site: [itsamesanyam.netlify.app](https://itsamesanyam.netlify.app)**
 
-![The portfolio's first screen: a white figure in a maroon striped scarf stands at the top of a staircase beside the heading "Sanyam Singh, software engineer."](docs/preview.png)
+![The portfolio's first screen: a white figure in a maroon striped scarf stands at the top of a staircase beside the heading "Sanyam Singh, software engineer."](.github/preview.png)
 
 ## What it does
 
@@ -57,7 +57,8 @@ figure/
   shader.ts           How the figure and stairs are drawn
 content/portfolio.ts  Every fact on the site, in one file
 lib/assistant.ts      Answers questions from that file
-public/               Résumé PDF
+public/               Résumé PDF and project media
+.github/workflows/    CI (GitHub Actions)
 ```
 
 ## Changing the content
@@ -82,4 +83,4 @@ Netlify provides the site's address to the build, which the share preview uses. 
 
 ## Status
 
-The site is live. breakAPI and GiggleGig have screenshots, a walkthrough video and links; the Academic Publication Profiler's are still to come. There are unit tests for the assistant only (`npm test`); nothing tests the figure or the page. Current state: [docs/STATUS.md](docs/STATUS.md).
+The site is live. breakAPI and GiggleGig have screenshots, a walkthrough video and links; there are two projects. Unit tests cover the assistant and the content file's integrity (`npm test`); nothing tests the figure or the page. GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, lint (no warnings allowed), tests and build on pushes to `staged` and `main` and on pull requests.

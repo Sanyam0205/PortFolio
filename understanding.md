@@ -10,7 +10,7 @@ This explains Sanyam's portfolio site so you can describe it clearly and honestl
 
 **Who it is for.** Recruiters and hiring managers first; engineers on the hiring panel second.
 
-**Stage.** Live at [itsamesanyam.netlify.app](https://itsamesanyam.netlify.app), deployed from GitHub to Netlify. Project screenshots and links are still to come ([handover.md](handover.md)).
+**Stage.** Live at [itsamesanyam.netlify.app](https://itsamesanyam.netlify.app), deployed from GitHub to Netlify. Three projects, each with screenshots and a video.
 
 **A 30-second introduction you can adapt:**
 
@@ -173,9 +173,9 @@ This explains Sanyam's portfolio site so you can describe it clearly and honestl
 - *Content ties to the résumé:* Backend, automation, LLM and security skills in [content/portfolio.ts](content/portfolio.ts) come from the résumé and project READMEs.
 
 **Limitations to state honestly**
-- No automated tests, and only a short git history.
+- Unit tests cover the assistant and the content file only; nothing tests the figure or the page.
 - Performance verified only on software rendering; real-device behaviour is unknown.
 - The assistant is keyword-based and can misroute unusual questions.
-- breakAPI and GiggleGig have screenshots and a walkthrough video. There are two projects. See docs/STATUS.md.
+- breakAPI has no live demo at the moment, only a video. PrintsBee's screenshots use sample stock.
 - The portfolio shows more front-end and graphics skill than Sanyam's résumé (a Python backend and automation profile). Be ready to explain that this is a deliberate showcase project and how it connects to the backend work.
 - GiggleGig (formerly Job Search OS) builds on an open-source engine; say that clearly and describe your own part (sources, scheduling, desk, approvals) from its README.

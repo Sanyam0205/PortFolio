@@ -102,9 +102,8 @@ export const portfolio = {
       summary: "Checks APIs you own, or are authorized to test, for security weaknesses such as broken access control and cross-account data exposure.",
       problem: "APIs can ship with broken access control, authentication gaps, IDOR/BOLA exposure and unsafe input handling, and testing for these needs real guardrails.",
       built: "A dependency-free Node.js scanner that imports OpenAPI and Postman specs and runs configuration, authentication, authorization, input and rate-limit checks. No test runs until consent is recorded and the target is in approved scope.",
-      status: "Live as a public demo lab: plant flaws in a simulated multi-tenant SaaS API, scan it, and compare what was planted with what was found. 28 end-to-end tests, and a retest reports each finding as fixed, still open or new.",
+      status: "Working, with a built-in demo lab: plant flaws in a simulated multi-tenant SaaS API, scan it, and compare what was planted with what was found. 28 end-to-end tests, and a retest reports each finding as fixed, still open or new.",
       hard: "Making a scanner safe to run. Every request goes through one guarded client that enforces consent, exact host scope, proof of control, budgets and stop conditions.",
-      liveUrl: "https://breakapi.netlify.app/#/lab",
       sourceUrl: "https://github.com/Sanyam0205/BreakAPI",
       image: "/projects/breakapi-results.jpg",
       shots: [
@@ -114,7 +113,7 @@ export const portfolio = {
         { image: "/projects/breakapi-finding.jpg", alt: "A critical finding, a JWT signed with a guessable secret, with impact, fix and evidence, above the request log.", caption: "Every finding with impact, fix and evidence" },
       ],
       questions: [
-        { label: "Can I try it?", keys: ["try", "demo", "live", "play with", "use it"], answer: "Yes. The demo lab runs real scans against a practice API, and the playground lets you plant flaws in a sandbox and see what it catches. Press View live." },
+        { label: "Can I try it?", keys: ["try", "demo", "live", "play with", "use it"], answer: "Yes, on your own computer: it needs only Node.js 22, and the README has the steps. The demo lab scans a practice API, so you don\'t need a target. It isn\'t hosted right now; the video shows a full run." },
         { label: "How does it stay safe?", keys: ["safe", "consent", "guard", "scope", "legal", "permission", "authoriz"], answer: "Nothing runs without recorded consent and an exact host scope. Every request goes through one guarded client with proof of control, request budgets and stop conditions, and DELETE is never sent." },
         { label: "What does it check?", keys: ["check", "test for", "scan for", "look for", "detect", "vulnerab", "find"], answer: "Configuration and CORS, exposed files, authentication and JWT flaws, cross-account access (IDOR/BOLA), input handling and rate limits, plus opt-in synthetic writes for validation and business logic." },
         { label: "How do you know it works?", keys: ["accura", "false", "know it works", "prove", "reliab"], answer: "The playground plants known flaws and scores planted against detected, so misses and false alarms both show up. There are also 28 end-to-end tests." },

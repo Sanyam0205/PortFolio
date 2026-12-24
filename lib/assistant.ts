@@ -91,9 +91,10 @@ export function answer(question: string, openProject: number | null): Reply {
     // "experience with Teleperformance" or "what about salary" is not a skill question: fall through.
     if (!knows[1] && !SKIP.has(word)) return { say: `${word} isn't in my portfolio. Mostly I use ${portfolio.skills}.` };
   }
-  if (has(/what do you do|currently|right now|day job|working on|current (job|role)/)) {
-    const [now] = portfolio.experience;
-    return { say: `I'm a ${now.title} at ${now.where}: ${now.note.charAt(0).toLowerCase()}${now.note.slice(1)}`, action: "experience" };
+  if (has(/what do you do|currently|right now|day job|working on|(current|last|latest) (job|role)/)) {
+    const [last] = portfolio.experience;
+    const lead = /present/i.test(last.when) ? `I'm a ${last.title} at ${last.where}` : `My last role was ${last.title} at ${last.where}, ${last.when}`;
+    return { say: `${lead}: ${last.note.charAt(0).toLowerCase()}${last.note.slice(1)}`, action: "experience" };
   }
   if (has(/resume|résumé|\bcv\b/)) return { say: "The résumé button is always in the top right corner. It's the maroon one." };
   if (has(/experience|worked at|\bjob|company|employ/)) {

@@ -56,7 +56,7 @@ function optionsFor(zone: Zone, open: number | null, asked: string[]): Option[] 
   return [
     { label: "Show me your work", action: "work" },
     { label: "Who are you?", ask: "who are you" },
-    { label: "What do you do now?", ask: "what do you do now" },
+    { label: "Your last role?", ask: "what was your last role" },
     { label: "How do I reach you?", action: "contact" },
   ];
 }

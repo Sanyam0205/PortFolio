@@ -50,7 +50,7 @@ export const portfolio = {
   focus: "backend services, automation and AI-assisted information retrieval",
   // The answers a recruiter screens for, shown on the first screen.
   facts: [
-    { label: "Currently", value: "Software Development Engineer I, Teleperformance" },
+    { label: "Last role", value: "Software Development Engineer I, Teleperformance, until Nov 2026" },
     { label: "Focus", value: "Python backend, automation, LLM integration" },
     { label: "Based in", value: "India" },
     { label: "Education", value: "B.Tech in IT, Amity University. CGPA 8.15/10" },
@@ -61,7 +61,7 @@ export const portfolio = {
     {
       title: "Software Development Engineer I",
       where: "Teleperformance",
-      when: "Jul 2025 – Present",
+      when: "Jul 2025 – Nov 2026",
       note: "Cross-platform network monitoring in Python and PowerShell, backend workflows for device telemetry and logs, and locally hosted LLM workflows for natural-language investigation of device data.",
     },
     {
@@ -86,11 +86,11 @@ export const portfolio = {
     "Cisco CCNAv7: Introduction to Networks; Switching, Routing and Wireless Essentials; Enterprise Networking, Security and Automation",
   ],
   email,
-  /** A row only appears once it has something to show; add your LinkedIn and GitHub addresses to href. */
+  /** A LinkedIn or GitHub row only appears while its href is set. */
   contact: [
     { label: "Based in", value: "India", href: "" },
-    { label: "LinkedIn", value: "LinkedIn profile", href: "" },
-    { label: "GitHub", value: "GitHub profile", href: "" },
+    { label: "LinkedIn", value: "sanyam-singh0205", href: "https://www.linkedin.com/in/sanyam-singh0205" },
+    { label: "GitHub", value: "Sanyam0205", href: "https://github.com/Sanyam0205" },
   ],
   resumeUrl: "/Sanyam_Singh_Resume.pdf",
   /** Link to this site's source, shown in the "how he's built" note when set. */
@@ -98,7 +98,7 @@ export const portfolio = {
   projects: [
     {
       title: "breakAPI",
-      skills: ["Node.js", "JavaScript", "REST APIs", "API security testing", "Access control", "JWT", "SSRF protection", "End-to-end testing", "Docker"],
+      skills: ["Node.js", "JavaScript", "REST APIs", "API security testing", "Access control", "JWT", "SSRF protection", "End-to-end testing"],
       summary: "Checks APIs you own, or are authorized to test, for security weaknesses such as broken access control and cross-account data exposure.",
       problem: "APIs can ship with broken access control, authentication gaps, IDOR/BOLA exposure and unsafe input handling, and testing for these needs real guardrails.",
       built: "A dependency-free Node.js scanner that imports OpenAPI and Postman specs and runs configuration, authentication, authorization, input and rate-limit checks. No test runs until consent is recorded and the target is in approved scope.",

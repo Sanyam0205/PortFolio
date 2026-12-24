@@ -104,13 +104,13 @@ npm test             # vitest run
 **Incomplete (by design, waiting on the owner):**
 
 - No project screenshots, videos, `liveUrl` or `sourceUrl`; the project view shows the summary with "coming soon".
-- LinkedIn and GitHub URLs: the résumé text did not expose them. Those contact rows stay hidden until `href` is set.
+- LinkedIn and GitHub contact rows were filled in on 2026-12-24.
 - `sourceUrl` for the site itself (shown in the "How he's built" note) is empty.
 
 **Decisions made in this session (preserve unless the owner changes them):**
 
 - Two projects: **breakAPI** and **GiggleGig** (formerly called Job Search OS; must say it is built on the open-source career-ops engine). The Automated Academic Publication Profiler was removed on 2026-11-24 (owner choice). The Purchase Order Automation Tool was left out because it is already under the ReKart internship.
-- The headline says "software engineer"; the exact title (SDE I) is under "Currently" and Experience.
+- The headline says "software engineer"; the exact title (SDE I) is under "Last role" and Experience.
 - Phone number is deliberately not on the site. Availability, notice period and work authorization are not on the résumé, so the site does not state them; the figure points those questions to email.
 - Tone: warm, never silly (no "poke me" language, no "That tickles").
 - Résumé button, door and email are the conversion path.
@@ -174,7 +174,7 @@ npm test             # vitest run
 **Prioritised tasks:**
 
 1. Commit, push and check the live site (owner pushes).
-2. Add LinkedIn and GitHub URLs as `href` on the contact rows (**blocked on owner**: addresses not available).
+2. Done 2026-12-24: LinkedIn and GitHub URLs on the contact rows.
 3. Project pages with their own URL plus previous/next, and play the full catch only on the first open (critique P1).
 4. Add project screenshots, videos and live/source links once the projects are deployed (**blocked on owner**; video support needs a small addition to `Shot` and the project view).
 5. Test on a real GPU and phone; consider lowering frame rate while idle (`frameloop`).
@@ -184,7 +184,6 @@ npm test             # vitest run
 
 **Questions needing answers:**
 
-- LinkedIn and GitHub addresses?
 - Is a custom domain wanted?
 - Is "GiggleGig (Job Search OS) … for entry-level software roles" the wording the owner wants public?
 - Should the Purchase Order Automation Tool replace or join the two projects?

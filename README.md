@@ -1,10 +1,23 @@
+<div align="center">
+
 # Sanyam Singh, portfolio
 
-A developer portfolio hosted by a soft, drawn character. He walks you down a staircase as you scroll, catches the project you click and holds it up, answers questions about my work, and reacts to how you treat him.
+**A developer portfolio hosted by a soft, drawn character.**
 
-**Live site: [itsamesanyam.netlify.app](https://itsamesanyam.netlify.app)**
+[Live site](https://itsamesanyam.netlify.app) · [How the figure works](#how-the-figure-works) · [Run it locally](#run-it-locally)
 
-![The portfolio's first screen: a white figure in a maroon striped scarf stands at the top of a staircase beside the heading "Sanyam Singh, software engineer."](.github/preview.png)
+<img src=".github/assets/demo.webp" alt="Scrolling through the portfolio: the figure in a maroon scarf walks down a staircase past the About, Work, Experience and Contact sections" width="880">
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/stack-dark.svg">
+  <img src=".github/assets/stack-light.svg" alt="Built with Next.js, React, TypeScript, Three.js, GLSL, CSS, Vitest and Netlify" width="700">
+</picture>
+
+</div>
+
+He walks you down a staircase as you scroll, catches the project you click and holds it up, answers questions about my work, and reacts to how you treat him.
 
 ## What it does
 
@@ -67,7 +80,7 @@ Everything lives in [content/portfolio.ts](content/portfolio.ts). The page and t
 
 - **Projects:** the first one gets the large "Start here" tile. Set `liveUrl`, `sourceUrl`, `image` and `shots` as they become available, and they appear on their own. A shot with a `video` plays through before the stills, using its `image` as the poster. Media lives in `public/projects/`. Each project's `questions` are what the figure offers while it's open (three at a time), and typed questions containing one of a question's `keys` get its answer.
 - **Skills:** a project's `skills` must use the same names as `skillGroups`, or clicking a skill won't find it.
-- **Contact:** a LinkedIn or GitHub row stays hidden until its `href` is set.
+- **Contact:** a LinkedIn or GitHub row shows while its `href` is set.
 - **Résumé:** replace `public/Sanyam_Singh_Resume.pdf`, and keep `resumeUrl` as `/Sanyam_Singh_Resume.pdf`.
 
 ## Deploying

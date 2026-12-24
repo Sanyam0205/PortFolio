@@ -51,6 +51,9 @@ describe("answer", () => {
     ["where does GiggleGig find jobs", null, /^GiggleGig: LinkedIn, Naukri/],
     ["source code of gigglegig", null, /^GiggleGig: The code is on GitHub/],
     ["where is the source code", 1, /github\.com/],
+    ["what if a print fails", 2, /^Nothing is deducted/],
+    ["what did you build yourself", 2, /started as a fork/],
+    ["how does it price a product", 2, /cost per piece/],
     ["hardware", 0, /I don't have that in my portfolio yet/],
   ])("routes %j (open %s)", (q, open, say) => {
     const r = answer(q, open);
@@ -58,8 +61,8 @@ describe("answer", () => {
     expect(r.action).not.toEqual(expect.objectContaining({ open: expect.anything() }));
   });
 
-  it("has no third project to open", () => {
-    expect(answer("the third project", null).action).toBe("work");
+  it("opens the third project", () => {
+    expect(answer("the third project", null).action).toEqual({ open: 2 });
   });
 
   it("opens a project by ordinal only with 'project' or 'one'", () => {

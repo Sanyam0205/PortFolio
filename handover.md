@@ -1,10 +1,10 @@
 # Handover: Sanyam Singh portfolio
 
-**Snapshot from 2026-10-30; current state lives in `docs/STATUS.md` and history in `docs/HISTORY.md` (`CLAUDE.md` and `docs/` are local-only and gitignored, so they are not on GitHub).** Written from the project files and the build session, and updated the same day after the first deployment. Statements marked **Unknown** or **Needs confirmation** could not be verified from the files or from checks run in the session.
+**Snapshot from 2026-10-30; current state lives in `docs/STATUS.md` and history in `docs/HISTORY.md` (`docs/` is local-only and gitignored, so it is not on GitHub).** Written from the project files and the build session, and updated the same day after the first deployment. Statements marked **Unknown** or **Needs confirmation** could not be verified from the files or from checks run in the session.
 
 ## 1. Project identity and purpose
 
-A personal developer portfolio for **Sanyam Singh** (Software Development Engineer I, India) aimed at **recruiters and hiring managers** who have a minute or two, and secondarily at engineers on a hiring panel (see `CLAUDE.md`).
+A personal developer portfolio for **Sanyam Singh** (Software Development Engineer I, India) aimed at **recruiters and hiring managers** who have a minute or two, and secondarily at engineers on a hiring panel.
 
 The page is a **split screen**:
 
@@ -58,8 +58,6 @@ components/Portfolio.tsx  (page, conversation, project catch, skills, copy-email
 | [.impeccable/critique/](.impeccable/critique/2026-10-30T12-33-56Z__app-page-tsx.md) | Saved design critique (18/32, assessed before that round's fixes). |
 
 **External services:** none in the app at runtime. Fonts come from Google Fonts at build time through `next/font`. No database, API calls, queues or analytics. Netlify hosts the site and injects its own "Powered by Netlify" badge (see section 5).
-
-**Design exploration artifact:** a design canvas of the earlier directions lives at `https://claude.ai/artifact/3NR1G41bT5L6XAwM58meEL` (private to the owner). It is reference only; the real site is this repository.
 
 ## 3. Technology and setup
 
@@ -191,7 +189,7 @@ npm test             # vitest run
 
 **How to resume:**
 
-1. Read `CLAUDE.md`, `docs/STATUS.md`, then [content/portfolio.ts](content/portfolio.ts).
+1. Read `docs/STATUS.md`, then [content/portfolio.ts](content/portfolio.ts).
 2. `npm install && npm run dev`, open http://localhost:3000, scroll top to bottom, click a project, click a skill, click the Contact door.
 3. Skim [components/Portfolio.tsx](components/Portfolio.tsx), then [figure/avatar.ts](figure/avatar.ts) (`step()` is the heart), then [figure/shader.ts](figure/shader.ts).
 4. For the design intent: [.impeccable/surfaces/app-page-tsx.md](.impeccable/surfaces/app-page-tsx.md) and the saved critique.

@@ -4,7 +4,7 @@ This explains Sanyam's portfolio site so you can describe it clearly and honestl
 
 ## 1. Project at a glance
 
-**The problem.** A recruiter screening many candidates has about a minute per portfolio and scrolls through template-looking pages. The goal (stated in `CLAUDE.md`) is for a recruiter to find projects, résumé and contact quickly, *and* remember the site.
+**The problem.** A recruiter screening many candidates has about a minute per portfolio and scrolls through template-looking pages. The goal is for a recruiter to find projects, résumé and contact quickly, *and* remember the site.
 
 **The idea.** The portfolio has a small animated character, a soft white figure in a maroon scarf, who stands for Sanyam. He walks down a staircase as you scroll, presents each project, and answers questions. The positioning is that the guide is the developer's own build, "so the medium is the proof".
 
@@ -76,13 +76,13 @@ This explains Sanyam's portfolio site so you can describe it clearly and honestl
 1. **Separate the brain from the page.** The figure's logic is a plain TypeScript class with no React. *Documented in code comments.* Benefit: it can be tested and reasoned about on its own, and the page only sends events like "say this".
 2. **A shader instead of a 3D model.** *Not documented as a reason.* **Inference:** it keeps the project dependency-free (no model files) and lets the look be tuned in code. Trade-off: harder to build and to hand to a non-programmer.
 3. **One content file feeds everything.** *Documented in [README.md](README.md).* The page and the figure's answers both read it, so they cannot disagree.
-4. **The assistant is keyword matching, not an AI model.** Documented in CLAUDE.md as a constraint: answers must come only from Sanyam's content. Benefit: cannot make things up, free to run. Trade-off: unusual phrasing can fail.
-5. **Everything important stays readable without the figure.** Documented in CLAUDE.md. Experience, skills, contact and facts are real HTML text, so a recruiter can skim or Ctrl-F.
+4. **The assistant is keyword matching, not an AI model.** A constraint: answers must come only from Sanyam's content. Benefit: cannot make things up, free to run. Trade-off: unusual phrasing can fail.
+5. **Everything important stays readable without the figure.** Experience, skills, contact and facts are real HTML text, so a recruiter can skim or Ctrl-F.
 6. **Even numbers of flights per section.** The figure always finishes each section on the right-hand landing, beside the content (explained in [`measure`](figure/avatar.ts)).
 7. **Phone layout folds the guide into a strip while reading.** Added after a design review found the guide used about 64% of a phone screen. It keeps the character without hiding the content.
 8. **Design around the host's badge instead of hiding it.** Netlify's script says the badge is part of the free plan, so the phone's section tabs moved from the bottom of the screen into the header. This is a small example of working with a constraint rather than around someone's terms.
 9. **Different input, different interaction.** A mouse can hover and a finger can't, so touch has its own behaviour instead of a reduced copy (Flow 5). Focus handling also depends on input type: keyboard users get focus moved for them, and pointer users don't see stray focus rings.
-10. **Honest about what is automated.** GiggleGig (formerly Job Search OS) must say it is built on the open-source career-ops engine (CLAUDE.md).
+10. **Honest about what is automated.** GiggleGig (formerly Job Search OS) must say it is built on the open-source career-ops engine.
 
 **Alternatives worth knowing:** a Lottie or video avatar (easy but not interactive); a real 3D model with Three.js (heavier, needs assets); an LLM-powered chatbot (more flexible, but can invent facts and costs money).
 
@@ -123,7 +123,7 @@ This explains Sanyam's portfolio site so you can describe it clearly and honestl
 - **Open Graph image:** the preview picture shown when a link is shared.
 
 **Suggested reading order**
-1. `CLAUDE.md`: what and why.
+1. `README.md`: what and why.
 2. [content/portfolio.ts](content/portfolio.ts): the real content.
 3. [components/Portfolio.tsx](components/Portfolio.tsx): how the page behaves.
 4. [lib/assistant.ts](lib/assistant.ts): short and easy to explain.
@@ -167,7 +167,7 @@ This explains Sanyam's portfolio site so you can describe it clearly and honestl
 
 **Strengths, with evidence**
 - *Front-end depth:* a custom shader, state machine and physics-style behaviour, all in [figure/](figure/) (about 1,000 lines of TypeScript and GLSL).
-- *Product thinking:* a documented audience and rules (`CLAUDE.md`); critical info is real text.
+- *Product thinking:* a documented audience and rules; critical info is real text.
 - *Honest engineering:* answers constrained to facts; limits stated rather than hidden.
 - *Quality process:* the build included a design critique, browser tests and fixes for issues it found (saved in [.impeccable/critique/](.impeccable/critique/2026-10-30T12-33-56Z__app-page-tsx.md)).
 - *Content ties to the résumé:* Backend, automation, LLM and security skills in [content/portfolio.ts](content/portfolio.ts) come from the résumé and project READMEs.

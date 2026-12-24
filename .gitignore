@@ -11,4 +11,5 @@ next-env.d.ts
 graphify-out/  
 # Local-only working notes (not published)
 CLAUDE.md
+.claude/
 docs/

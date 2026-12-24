@@ -34,7 +34,7 @@ On phones he folds into a small strip while you read. Tap him to bring him back 
 
 He isn't a 3D model, a video or an animation file.
 
-- **His body** is a shape defined by maths (a signed distance field), drawn pixel by pixel in a hand-written GLSL shader and shaded to look soft and drawn. See [figure/shader.ts](figure/shader.ts).
+- **His body** is a shape defined by maths (a signed distance field), drawn pixel by pixel in a custom GLSL shader and shaded to look soft and drawn. See [figure/shader.ts](figure/shader.ts).
 - **His behaviour** is plain TypeScript with no React in it: walking, poses, drag and throw physics, the spring-driven scarf, and his reactions. See [figure/avatar.ts](figure/avatar.ts).
 - **The page** and the figure only talk through events and method calls, so each can change without the other. See [components/Portfolio.tsx](components/Portfolio.tsx) and [components/Stage.tsx](components/Stage.tsx).
 
@@ -96,4 +96,4 @@ Netlify provides the site's address to the build, which the share preview uses. 
 
 ## Status
 
-The site is live. breakAPI and GiggleGig have screenshots, a walkthrough video and links; there are two projects. Unit tests cover the assistant and the content file's integrity (`npm test`); nothing tests the figure or the page. GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, lint (no warnings allowed), tests and build on pushes to `staged` and `main` and on pull requests.
+The site is live. breakAPI, GiggleGig and PrintsBee each have screenshots, a walkthrough video and links. Unit tests cover the assistant and the content file's integrity (`npm test`); nothing tests the figure or the page. GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, lint (no warnings allowed), tests and build on pushes to `staged` and `main` and on pull requests.
